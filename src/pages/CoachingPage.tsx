@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CONTACT_EMAIL, EMPTY_ANSWERS, GALLERY, type Answers } from '../data/coaching'
+import { EMPTY_ANSWERS, GALLERY, type Answers } from '../data/coaching'
 import { Carousel } from '../components/Carousel'
 import { Quiz } from '../components/coaching/Quiz'
 import { Results } from '../components/coaching/Results'
@@ -59,7 +59,7 @@ export function CoachingPage() {
                 </figure>
               )}
             />
-            <p className="coach-eyebrow">Aerospace Engineering &amp; Piano Performance · UF</p>
+            <p className="coach-eyebrow">Aerospace Engineering &amp; Piano Performance at UF</p>
             <h1 className="coach-h1">Are you ready for two majors?</h1>
             <p className="coach-lead">
               Pursuing two passions in college can be incredibly rewarding. But is it the right decision for you? Take this
@@ -68,9 +68,9 @@ export function CoachingPage() {
             <button type="button" className="btn btn-lg btn-gold coach-cta" onClick={start}>
               Take the free assessment
             </button>
-            <p className="coach-fine coach-center">Completely free, no sign-up needed!</p>
-            <p className="coach-fine coach-center">
-              Want to book a coaching session or have a question? <a href="#sessions">See below.</a>
+            <p className="coach-fine">Completely free, no sign-up needed!</p>
+            <p className="coach-fine coach-jump">
+              Want a 1:1 session? <a href="#sessions">See sessions</a>. Have a question? <a href="#faq">Check the FAQ</a>.
             </p>
           </div>
         )}
@@ -85,9 +85,6 @@ export function CoachingPage() {
           <>
             <Booking />
             <CoachingFaq />
-            <p className="coach-fine coach-center">
-              Other questions? <a href={`mailto:${CONTACT_EMAIL}`}>Email me</a>
-            </p>
           </>
         )}
       </div>

@@ -40,7 +40,7 @@ export interface Results {
   nextSteps: ResultItem[]
 }
 
-const MAX_NEXT_STEPS = 6
+const MAX_NEXT_STEPS = 4
 
 /** Where the two fields meet, for the career-concern step. */
 const CROSSOVER: Record<OtherField, string> = {
@@ -322,8 +322,8 @@ export function buildResults(a: Answers): Results {
     headline: `${music} + ${other}`,
     score: scoreAnswers(a),
     path: likelyPath(a),
-    buildOn: dedupe(buildOn).slice(0, 4),
-    actOn: dedupe(actOn).slice(0, 4),
+    buildOn: dedupe(buildOn).slice(0, 3),
+    actOn: dedupe(actOn).slice(0, 3),
     nextSteps: dedupe(nextSteps),
   }
 }

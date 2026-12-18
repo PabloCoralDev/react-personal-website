@@ -224,8 +224,6 @@ export const SESSIONS: Session[] = [
 
 export const isBookable = (s: Session) => Boolean(CAL_USERNAME && s.calEventSlug)
 
-export const CONTACT_EMAIL = 'pablo.coral03@icloud.com'
-
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'Do I have to be a double major?',

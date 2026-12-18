@@ -1,10 +1,8 @@
 import { lazy, Suspense, useRef, useState } from 'react'
-import { CAL_USERNAME, CONTACT_EMAIL, SESSIONS, isBookable, type Session } from '../../data/coaching'
+import { CAL_USERNAME, SESSIONS, isBookable, type Session } from '../../data/coaching'
 import { track } from '../../utils/coachingTrack'
 
 const CalEmbed = lazy(() => import('./CalEmbed'))
-
-const MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Double-major coaching session')}`
 
 export function Booking() {
   const [selected, setSelected] = useState<Session>(SESSIONS[0])
@@ -25,14 +23,15 @@ export function Booking() {
 
   return (
     <section className="coach-booking" id="sessions" aria-labelledby="coach-booking-title">
+      <p className="coach-kicker">1:1 coaching</p>
       <h2 id="coach-booking-title" className="coach-h2">
         Let’s figure it out together
       </h2>
       <p className="coach-body">
-        I’m nearing completion of degrees in Aerospace Engineering and Piano Performance at the University of Florida.
-        I’ve experienced many of the challenges you’re considering, and I’d love to help you navigate them.
+        I’m nearing completion of degrees in Aerospace Engineering and Piano Performance at the University of Florida.{' '}
+        <strong>I’ve experienced many of the challenges you’re considering</strong>, and I’d love to help you navigate
+        them.
       </p>
-      <p className="coach-body">If you found the assessment helpful, I offer one-on-one sessions for students and families.</p>
 
       <div className="coach-tiles" role="radiogroup" aria-label="Session length">
         {SESSIONS.map((s) => (
@@ -53,18 +52,15 @@ export function Booking() {
       <p className="coach-tile-summary">{selected.summary}</p>
 
       {bookable ? (
-        <button type="button" className="btn btn-lg btn-gold coach-cta" onClick={book}>
-          Book {selected.name} · ${selected.price}
-        </button>
-      ) : (
         <>
-          <a className="btn btn-lg btn-gold coach-cta" href={MAILTO} onClick={() => track('booking_click')}>
-            Email me to book
-          </a>
-          <p className="coach-fine coach-center">Online booking opens soon.</p>
+          <button type="button" className="btn btn-lg btn-gold coach-cta" onClick={book}>
+            Book {selected.name} · ${selected.price}
+          </button>
+          <p className="coach-fine">Video call · Pay when you book · Under 18? A parent or guardian books.</p>
         </>
+      ) : (
+        <p className="coach-fine">Online booking opens soon.</p>
       )}
-      {bookable && <p className="coach-fine coach-center">Video call · Pay when you book · Under 18? A parent or guardian books.</p>}
 
       <div ref={embedRef} className="coach-embed-anchor">
         {open && bookable && (

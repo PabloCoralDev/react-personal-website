@@ -10,7 +10,7 @@ interface ResultsProps {
 function ScoreCard({ score }: { score: Score }) {
   const tone = score.total >= 8 ? 'high' : score.total >= 5 ? 'mid' : 'low'
   return (
-    <section className={`coach-card coach-score coach-score-${tone}`} aria-label="Readiness score">
+    <section className={`coach-score coach-score-${tone}`} aria-label="Readiness score">
       <div className="coach-score-head">
         <p className="coach-score-num">
           {score.total}
@@ -44,7 +44,7 @@ function ScoreCard({ score }: { score: Score }) {
 function ResultList({ title, items, tone, ordered }: { title: string; items: ResultItem[]; tone: string; ordered?: boolean }) {
   const List = ordered ? 'ol' : 'ul'
   return (
-    <section className={`coach-card coach-result coach-result-${tone}`}>
+    <section className={`coach-result coach-result-${tone}`}>
       <h3>{title}</h3>
       <List>
         {items.map((item) => (
@@ -76,7 +76,7 @@ export function Results({ answers, onRetake }: ResultsProps) {
 
       <ScoreCard score={results.score} />
 
-      <section className="coach-card coach-path">
+      <section className="coach-path">
         <h3>Your likely path</h3>
         <p>{results.path}</p>
       </section>
@@ -86,12 +86,12 @@ export function Results({ answers, onRetake }: ResultsProps) {
       <ResultList title="Your best next steps" items={results.nextSteps} tone="next" ordered />
 
       <p className="coach-fine">
-        General, experience-based guidance, not official academic or financial advice. The score reflects your answers,
-        not your ability. Confirm requirements and aid with each school.
+        Experience-based guidance, not official academic or financial advice. The score reflects your answers, not your
+        ability.{' '}
+        <button type="button" className="coach-textbtn" onClick={onRetake}>
+          Retake the assessment
+        </button>
       </p>
-      <button type="button" className="btn btn-secondary coach-retake" onClick={onRetake}>
-        Retake the assessment
-      </button>
     </div>
   )
 }

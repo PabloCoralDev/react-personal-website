@@ -3179,8 +3179,11 @@ td.strava-col-strong {
 }
 
 
-/* Coaching (/coaching): link-in-bio quiz funnel. Mobile-first, compact type, single column. */
+/* Coaching (/coaching): link-in-bio quiz funnel. Mobile-first, compact type, left-aligned, matte (no glow/gradients). */
 .coach-wrap {
+  --coach-gold: #c9a24a;
+  --coach-gold-ink: #2b1f04;
+  --coach-gold-wash: #f8f3e7;
   max-width: 520px;
   margin: 0 auto;
   padding: var(--gap-md) var(--gutter) var(--space-section);
@@ -3188,6 +3191,18 @@ td.strava-col-strong {
   flex-direction: column;
   gap: 1.75rem;
   font-size: 0.95rem;
+}
+
+.coach-wrap .btn-gold {
+  background: var(--coach-gold);
+  color: var(--coach-gold-ink);
+  box-shadow: none;
+}
+
+.coach-wrap .btn-gold:hover {
+  background: #be973f;
+  box-shadow: none;
+  transform: none;
 }
 
 .coach-wrap :focus-visible {
@@ -3230,8 +3245,26 @@ td.strava-col-strong {
   color: var(--text-secondary);
 }
 
-.coach-center {
-  text-align: center;
+.coach-body strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.coach-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.coach-textbtn {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
 }
 
 .coach-eyebrow {
@@ -3239,7 +3272,7 @@ td.strava-col-strong {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a87a24;
+  color: #9a7426;
 }
 
 .coach-cta {
@@ -3302,6 +3335,10 @@ td.strava-col-strong {
   margin-top: -0.15rem;
 }
 
+.coach-intro .coach-jump {
+  margin-top: 0.4rem;
+}
+
 /* Quiz */
 .coach-quiz {
   display: flex;
@@ -3352,7 +3389,7 @@ td.strava-col-strong {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--gold-gradient);
+  background: var(--coach-gold);
   transition: width 0.3s ease;
 }
 
@@ -3404,29 +3441,24 @@ td.strava-col-strong {
 }
 
 .coach-option.is-selected {
-  border-color: #d4a537;
-  background: rgba(247, 217, 139, 0.18);
+  border-color: var(--coach-gold);
+  background: var(--coach-gold-wash);
 }
 
 /* Results */
 .coach-results {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.5rem;
 }
 
 .coach-results .coach-h1 {
   margin: 0.2rem 0 0.35rem;
 }
 
-.coach-card {
-  padding: 1rem;
-  border-radius: var(--radius);
-  background: var(--bg-secondary);
-}
-
-.coach-card h3 {
-  margin-bottom: 0.45rem;
+.coach-path h3,
+.coach-result h3 {
+  margin-bottom: 0.4rem;
   font-size: 0.95rem;
   font-weight: 650;
 }
@@ -3438,8 +3470,9 @@ td.strava-col-strong {
 
 /* Score */
 .coach-score {
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
 }
 
 .coach-score-head {
@@ -3448,7 +3481,7 @@ td.strava-col-strong {
   gap: 0.85rem;
   padding-bottom: 0.8rem;
   margin-bottom: 0.8rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .coach-score-num {
@@ -3470,9 +3503,9 @@ td.strava-col-strong {
   font-weight: 650;
 }
 
-.coach-score-high .coach-score-label { color: #1e8e3e; }
-.coach-score-mid .coach-score-label { color: #a87a24; }
-.coach-score-low .coach-score-label { color: #c5221f; }
+.coach-score-high .coach-score-label { color: #2e7d46; }
+.coach-score-mid .coach-score-label { color: #9a7426; }
+.coach-score-low .coach-score-label { color: #b3412e; }
 
 .coach-score-sub {
   font-size: 0.75rem;
@@ -3502,10 +3535,10 @@ td.strava-col-strong {
 }
 
 .coach-factor-bar {
-  height: 5px;
+  height: 4px;
   margin: 0.25rem 0;
   border-radius: 999px;
-  background: var(--bg-secondary);
+  background: rgba(0, 0, 0, 0.07);
   overflow: hidden;
 }
 
@@ -3513,7 +3546,7 @@ td.strava-col-strong {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--gold-gradient);
+  background: var(--coach-gold);
 }
 
 .coach-factor-note {
@@ -3555,18 +3588,18 @@ td.strava-col-strong {
   font-weight: 600;
 }
 
-.coach-retake {
-  align-self: center;
-}
 
 /* Booking */
 .coach-booking {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
+  margin-top: 1.5rem;
   scroll-margin-top: calc(var(--nav-h) + var(--gap-sm));
+}
+
+.coach-booking .coach-h2 {
+  margin-top: -0.35rem;
 }
 
 .coach-tiles {
@@ -3594,8 +3627,8 @@ td.strava-col-strong {
 }
 
 .coach-tile.is-selected {
-  border-color: #d4a537;
-  background: rgba(247, 217, 139, 0.18);
+  border-color: var(--coach-gold);
+  background: var(--coach-gold-wash);
 }
 
 .coach-tile-name {
@@ -3634,6 +3667,8 @@ td.strava-col-strong {
 .coach-faq {
   display: flex;
   flex-direction: column;
+  margin-top: 1rem;
+  scroll-margin-top: calc(var(--nav-h) + var(--gap-sm));
 }
 
 .coach-faq .coach-h2 {
