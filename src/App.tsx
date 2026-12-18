@@ -10,6 +10,7 @@ import { StravaPage } from './pages/StravaPage'
 import { GalleryPage } from './pages/GalleryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { HirePage } from './pages/HirePage'
+import { CoachingPage } from './pages/CoachingPage'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path="/training" element={<StravaPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/hire" element={<HirePage />} />
+        <Route path="/coaching" element={<CoachingPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@calcom/embed-react": "^1.5.3",
     "@upstash/redis": "^1.39.0",
     "embla-carousel-react": "^8.6.0",
     "leaflet": "^1.9.4",
