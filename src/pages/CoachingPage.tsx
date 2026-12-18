@@ -59,19 +59,23 @@ export function CoachingPage() {
                 </figure>
               )}
             />
-            <p className="coach-eyebrow">Aerospace Engineering &amp; Piano Performance at UF</p>
-            <h1 className="coach-h1">Are you ready for two majors?</h1>
-            <p className="coach-lead">
-              Pursuing two passions in college can be incredibly rewarding. But is it the right decision for you? Take this
-              two-minute assessment to see what double majoring could look like for your situation.
-            </p>
-            <button type="button" className="btn btn-lg btn-gold coach-cta" onClick={start}>
-              Take the free assessment
-            </button>
-            <p className="coach-fine coach-center">Completely free, no sign-up needed!</p>
-            <p className="coach-fine coach-center coach-jump">
-              Have a career question? <a href="#faq">Check the FAQs</a>.
-            </p>
+            <div className="coach-stack">
+              <p className="coach-eyebrow">Aerospace Engineering &amp; Piano Performance at UF</p>
+              <h1 className="coach-h1">Are you ready for two majors?</h1>
+              <p className="coach-lead">
+                Pursuing two passions in college can be incredibly rewarding. But is it the right decision for you? Take
+                this two-minute assessment to see what double majoring could look like for your situation.
+              </p>
+            </div>
+            <div className="coach-stack">
+              <button type="button" className="btn btn-lg btn-gold coach-cta" onClick={start}>
+                Take the free assessment
+              </button>
+              <p className="coach-fine coach-center">Completely free, no sign-up needed!</p>
+              <p className="coach-fine coach-center">
+                Have a career question? <a href="#faq">Check the FAQs</a>.
+              </p>
+            </div>
           </div>
         )}
 

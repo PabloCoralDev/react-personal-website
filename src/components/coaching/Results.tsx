@@ -66,7 +66,7 @@ export function Results({ answers, onRetake }: ResultsProps) {
 
   return (
     <div className="coach-results">
-      <div>
+      <div className="coach-stack">
         <p className="coach-eyebrow">Your results</p>
         <h2 ref={headingRef} tabIndex={-1} className="coach-h1">
           {results.headline}

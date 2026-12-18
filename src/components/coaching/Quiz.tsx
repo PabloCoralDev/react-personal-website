@@ -14,7 +14,8 @@ export function Quiz({ answers, onChange, onFinish, onExit }: QuizProps) {
   // Some questions only apply to parents, high schoolers or college students, so the list follows the answers.
   const questions = questionsFor(answers)
   const question = questions[Math.min(step, questions.length - 1)]
-  const total = questions.length
+  // Before the first answer, the audition / which-program question (every path gets exactly one) isn't in the list yet.
+  const total = answers.stage ? questions.length : questions.length + 1
   const title = answers.stage === 'parent' && question.parentTitle ? question.parentTitle : question.title
 
   // Each new question takes focus so keyboard and screen-reader users land on it.

@@ -3179,23 +3179,35 @@ td.strava-col-strong {
 }
 
 
-/* Coaching (/coaching): link-in-bio quiz funnel. Mobile-first, compact type, left-aligned, matte accents, glowing gold CTA. */
+/* Coaching (/coaching): link-in-bio quiz funnel.
+   One type scale and one 4/8px spacing scale; no one-off gaps or negative margins.
+   Small text is centered, headings and paragraphs stay left. Matte gold accents, glowing gold CTA. */
 .coach-wrap {
+  --c-xs: 0.75rem;     /* 12 */
+  --c-sm: 0.8125rem;   /* 13 */
+  --c-base: 0.9375rem; /* 15 */
+  --c-md: 1rem;        /* 16 */
+  --c-lg: 1.125rem;    /* 18 */
+  --c-xl: 1.375rem;    /* 22 */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
   --coach-gold: #c9a24a;
-  --coach-gold-ink: #2b1f04;
   --coach-gold-wash: #f8f3e7;
+  --coach-green: #2e7d46;
+
   max-width: 520px;
   margin: 0 auto;
-  padding: var(--gap-md) var(--gutter) var(--space-section);
+  padding: var(--s4) var(--gutter) var(--s7);
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-  font-size: 0.95rem;
-}
-
-/* Small text is centered; headings and paragraphs stay left */
-.coach-center {
-  text-align: center;
+  gap: var(--s7);
+  font-size: var(--c-base);
+  line-height: 1.5;
 }
 
 .coach-wrap :focus-visible {
@@ -3213,28 +3225,34 @@ td.strava-col-strong {
   text-decoration: none;
 }
 
+/* Vertical rhythm helpers */
+.coach-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.coach-center {
+  text-align: center;
+}
+
+/* Type */
 .coach-h1 {
-  font-size: 1.5rem;
+  font-size: var(--c-xl);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
 .coach-h2 {
-  font-size: 1.2rem;
+  font-size: var(--c-lg);
   font-weight: 650;
   line-height: 1.25;
 }
 
 .coach-lead,
 .coach-body {
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.coach-fine {
-  font-size: 0.78rem;
+  font-size: var(--c-base);
   color: var(--text-secondary);
 }
 
@@ -3243,12 +3261,36 @@ td.strava-col-strong {
   color: var(--text-primary);
 }
 
+.coach-fine {
+  font-size: var(--c-xs);
+  color: var(--text-secondary);
+}
+
+.coach-eyebrow,
 .coach-kicker {
-  font-size: 0.72rem;
+  font-size: var(--c-xs);
   font-weight: 600;
+}
+
+.coach-eyebrow {
+  color: #9a7426;
+}
+
+.coach-kicker {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
+}
+
+.coach-cta {
+  --btn-h: 44px;
+  --btn-fs: var(--c-base);
+  width: 100%;
+}
+
+.coach-cta:disabled {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .coach-textbtn {
@@ -3260,33 +3302,19 @@ td.strava-col-strong {
   cursor: pointer;
 }
 
-.coach-eyebrow {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #9a7426;
-}
-
-.coach-cta {
-  --btn-h: 46px;
-  --btn-fs: 0.98rem;
-  width: 100%;
-}
-
 /* Intro */
 .coach-intro {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: var(--s5);
 }
 
 .coach-intro .embla {
-  margin: 0 calc(var(--gutter) * -1) 0.25rem;
+  margin: 0 calc(var(--gutter) * -1);
 }
 
 .coach-intro .embla-viewport {
-  padding: 0.25rem 0 0.25rem;
+  padding: var(--s1) 0;
 }
 
 .coach-slide {
@@ -3296,47 +3324,28 @@ td.strava-col-strong {
 .coach-figure img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: 12px;
   background: var(--bg-secondary);
 }
 
 .coach-figure figcaption {
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
+  margin-top: var(--s2);
+  font-size: var(--c-xs);
   color: var(--text-secondary);
   text-align: center;
 }
 
-.coach-intro .coach-eyebrow {
-  margin-top: 0.25rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-  text-transform: none;
-}
-
-/* Keep the carousel arrows on screen: the carousel already runs edge to edge on phones */
+/* Keep the carousel arrows on screen: the carousel runs edge to edge on phones */
 .coach-intro .embla-edge-arrow.prev { left: 2px; }
 .coach-intro .embla-edge-arrow.next { right: 2px; }
-
-.coach-intro .coach-cta {
-  margin-top: 0.4rem;
-}
-
-.coach-intro .coach-fine {
-  margin-top: -0.15rem;
-}
-
-.coach-intro .coach-jump {
-  margin-top: 0.4rem;
-}
 
 /* Quiz */
 .coach-quiz {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--s3);
   min-height: calc(100svh - var(--nav-h) - 6rem);
 }
 
@@ -3349,14 +3358,13 @@ td.strava-col-strong {
 .coach-back {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: var(--s1);
   min-height: 40px;
-  padding: 0 0.5rem 0 0.1rem;
-  margin-left: -0.1rem;
+  padding: 0 var(--s2) 0 0;
   background: none;
   border: none;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: var(--c-sm);
   color: var(--text-secondary);
   cursor: pointer;
 }
@@ -3366,7 +3374,7 @@ td.strava-col-strong {
 }
 
 .coach-progress-count {
-  font-size: 0.8rem;
+  font-size: var(--c-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
 }
@@ -3389,38 +3397,38 @@ td.strava-col-strong {
 .coach-question {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding-top: 0.75rem;
+  gap: var(--s4);
+  padding-top: var(--s4);
   animation: coach-in 0.25s ease both;
 }
 
 .coach-question-title {
-  font-size: 1.2rem;
+  font-size: var(--c-lg);
   font-weight: 650;
   line-height: 1.3;
 }
 
 .coach-question-hint {
-  margin-top: -0.5rem;
-  font-size: 0.8rem;
+  font-size: var(--c-sm);
   color: var(--text-secondary);
 }
 
 .coach-options {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--s2);
 }
 
 .coach-option {
   min-height: 48px;
-  padding: 0.65rem 0.95rem;
+  padding: var(--s3) var(--s4);
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg-primary);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: var(--c-base);
   font-weight: 500;
+  line-height: 1.35;
   text-align: left;
   color: var(--text-primary);
   cursor: pointer;
@@ -3442,66 +3450,97 @@ td.strava-col-strong {
 .coach-results {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--s5);
 }
 
-.coach-results .coach-h1 {
-  margin: 0.2rem 0 0.35rem;
+.coach-path,
+.coach-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
 }
 
 .coach-path h3,
 .coach-result h3 {
-  margin-bottom: 0.4rem;
-  font-size: 0.95rem;
+  font-size: var(--c-md);
   font-weight: 650;
+  line-height: 1.3;
 }
 
-.coach-path p {
-  font-size: 0.88rem;
-  line-height: 1.5;
+.coach-result h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.coach-result h3::before {
+  content: '';
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45em; /* sits beside the first line when the heading wraps */
+  border-radius: 50%;
+}
+
+.coach-result-good h3::before { background: #34a853; }
+.coach-result-watch h3::before { background: #e8a33d; }
+.coach-result-next h3::before { background: var(--accent); }
+
+.coach-result ul,
+.coach-result ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-left: var(--s4);
+}
+
+.coach-result li::marker {
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 /* Score */
 .coach-score {
-  padding: 1rem;
-  border-radius: var(--radius);
+  padding: var(--s4);
+  border-radius: 12px;
   background: var(--bg-secondary);
 }
 
 .coach-score-head {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding-bottom: 0.8rem;
-  margin-bottom: 0.8rem;
+  gap: var(--s3);
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s3);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .coach-score-num {
-  font-size: 2.1rem;
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .coach-score-num span {
-  font-size: 0.95rem;
+  font-size: var(--c-sm);
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .coach-score-label {
-  font-size: 0.95rem;
+  font-size: var(--c-base);
   font-weight: 650;
+  line-height: 1.3;
 }
 
-.coach-score-high .coach-score-label { color: #2e7d46; }
+.coach-score-high .coach-score-label { color: var(--coach-green); }
 .coach-score-mid .coach-score-label { color: #9a7426; }
 .coach-score-low .coach-score-label { color: #b3412e; }
 
 .coach-score-sub {
-  font-size: 0.75rem;
+  font-size: var(--c-xs);
   color: var(--text-secondary);
 }
 
@@ -3509,13 +3548,13 @@ td.strava-col-strong {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: var(--s3);
 }
 
 .coach-factor-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
+  font-size: var(--c-sm);
 }
 
 .coach-factor-name {
@@ -3529,7 +3568,7 @@ td.strava-col-strong {
 
 .coach-factor-bar {
   height: 4px;
-  margin: 0.25rem 0;
+  margin: var(--s1) 0;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.07);
   overflow: hidden;
@@ -3543,105 +3582,82 @@ td.strava-col-strong {
 }
 
 .coach-factor-note {
-  font-size: 0.76rem;
+  font-size: var(--c-xs);
   color: var(--text-secondary);
 }
-
-.coach-result h3 {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-}
-
-.coach-result h3::before {
-  content: '';
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: 0.42em; /* sits beside the first line when the heading wraps */
-  border-radius: 50%;
-}
-
-.coach-result-good h3::before { background: #34a853; }
-.coach-result-watch h3::before { background: #e8a33d; }
-.coach-result-next h3::before { background: var(--accent); }
-
-.coach-result ul,
-.coach-result ol {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding-left: 1.1rem;
-  font-size: 0.88rem;
-  line-height: 1.45;
-}
-
-.coach-result li::marker {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
 
 /* Booking */
 .coach-booking {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  margin-top: 1.5rem;
-  scroll-margin-top: calc(var(--nav-h) + var(--gap-sm));
-}
-
-.coach-booking .coach-h2 {
-  margin-top: -0.35rem;
+  gap: var(--s5);
+  scroll-margin-top: calc(var(--nav-h) + var(--s2));
 }
 
 .coach-plans {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
 }
 
 .coach-plan {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 1rem 0.5rem 0.9rem;
   border: 1.5px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--bg-primary);
-  font: inherit;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .coach-plan:hover {
-  border-color: rgba(0, 0, 0, 0.22);
-}
-
-.coach-plan:active {
-  transform: scale(0.98);
+  border-color: rgba(0, 0, 0, 0.2);
 }
 
 .coach-plan.is-selected {
   border-color: var(--coach-gold);
   background: var(--coach-gold-wash);
-  box-shadow: 0 6px 18px rgba(169, 128, 40, 0.14);
+  box-shadow: 0 4px 14px rgba(169, 128, 40, 0.12);
+}
+
+.coach-plan-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+  width: 100%;
+  padding: var(--s4);
+  border: none;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.coach-plan-head:active {
+  transform: scale(0.985);
+}
+
+/* Keyboard focus rings the whole card, not just its clickable top */
+.coach-wrap .coach-plan-head:focus-visible {
+  outline: none;
+}
+
+.coach-plan:has(.coach-plan-head:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .coach-plan-radio {
   position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+  top: var(--s3);
+  left: var(--s3);
   display: grid;
   place-items: center;
   width: 18px;
   height: 18px;
-  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  border: 1.5px solid rgba(0, 0, 0, 0.2);
   border-radius: 50%;
   color: #fff;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -3653,27 +3669,32 @@ td.strava-col-strong {
 }
 
 .coach-plan-name {
-  font-size: 0.72rem;
+  font-size: var(--c-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
 
+.coach-plan-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
 .coach-plan-price {
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
 .coach-plan-time {
-  margin-top: 0.2rem;
-  padding: 0.12rem 0.55rem;
+  padding: 2px var(--s2);
   border-radius: 999px;
   background: var(--bg-secondary);
-  font-size: 0.72rem;
+  font-size: var(--c-xs);
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -3683,43 +3704,68 @@ td.strava-col-strong {
   color: #7a5c1c;
 }
 
-.coach-includes {
+/* Expanding inclusions: grid 0fr -> 1fr animates height without measuring */
+.coach-plan-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s ease, opacity 0.2s ease;
+}
+
+.coach-plan.is-selected .coach-plan-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.coach-plan-more > ul {
+  min-height: 0;
+  overflow: hidden;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--c-sm);
+  color: var(--text-secondary);
+}
+
+.coach-plan.is-selected .coach-plan-more > ul {
+  padding-bottom: var(--s4);
+}
+
+.coach-plan-more li,
+.coach-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coach-plan-more svg,
+.coach-trust svg {
+  flex-shrink: 0;
+  color: var(--coach-green);
+}
+
+.coach-trust {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.35rem 0.9rem;
-  padding: 0.2rem 0 0.3rem;
-  font-size: 0.8rem;
+  gap: var(--s1) var(--s3);
+  margin-top: var(--s1);
+  font-size: var(--c-xs);
   color: var(--text-secondary);
-  animation: coach-in 0.25s ease both;
-}
-
-.coach-includes li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.coach-includes svg {
-  color: var(--coach-gold);
-}
-
-.coach-cta:disabled {
-  opacity: 0.7;
-  cursor: progress;
 }
 
 /* FAQ */
 .coach-faq {
   display: flex;
   flex-direction: column;
-  margin-top: 1rem;
-  scroll-margin-top: calc(var(--nav-h) + var(--gap-sm));
+  scroll-margin-top: calc(var(--nav-h) + var(--s2));
 }
 
 .coach-faq .coach-h2 {
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--s2);
 }
 
 .coach-faq details {
@@ -3730,11 +3776,12 @@ td.strava-col-strong {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gap-md);
-  min-height: 46px;
-  padding: 0.55rem 0;
-  font-size: 0.9rem;
+  gap: var(--s4);
+  min-height: 48px;
+  padding: var(--s2) 0;
+  font-size: var(--c-base);
   font-weight: 600;
+  line-height: 1.35;
   cursor: pointer;
   list-style: none;
 }
@@ -3746,7 +3793,7 @@ td.strava-col-strong {
 .coach-faq summary::after {
   content: '+';
   flex-shrink: 0;
-  font-size: 1.15rem;
+  font-size: var(--c-lg);
   font-weight: 400;
   color: var(--text-secondary);
   transition: transform 0.2s ease;
@@ -3757,8 +3804,8 @@ td.strava-col-strong {
 }
 
 .coach-faq details p {
-  padding-bottom: 0.75rem;
-  font-size: 0.85rem;
+  padding-bottom: var(--s3);
+  font-size: var(--c-sm);
   color: var(--text-secondary);
 }
 
@@ -3769,15 +3816,12 @@ td.strava-col-strong {
 
 @media (min-width: 640px) {
   .coach-wrap {
-    padding-top: var(--space-section);
-  }
-
-  .coach-h1 {
-    font-size: 1.9rem;
+    --c-xl: 1.625rem; /* 26 */
+    padding-top: var(--s7);
   }
 
   .coach-intro .embla {
-    margin: 0 0 0.25rem;
+    margin: 0;
   }
 
   .coach-slide {
@@ -3789,7 +3833,7 @@ td.strava-col-strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coach-question,
-  .coach-includes { animation: none; }
-  .coach-progress-bar span { transition: none; }
+  .coach-question { animation: none; }
+  .coach-progress-bar span,
+  .coach-plan-more { transition: none; }
 }
