@@ -193,6 +193,8 @@ export interface Session {
   minutes: number
   price: number
   summary: string
+  /** Three short points shown on the selected session. */
+  includes: string[]
   /** Cal.com event slug, e.g. "clarity-session". Leave empty until the event exists. */
   calEventSlug: string
 }
@@ -201,7 +203,7 @@ export interface Session {
  * Cal.com username (cal.com/<username>). While this or a session's calEventSlug is empty,
  * the page shows an honest "booking opens soon" state instead of a booking flow.
  */
-export const CAL_USERNAME = ''
+export const CAL_USERNAME = 'thepablo.coral'
 
 export const SESSIONS: Session[] = [
   {
@@ -210,7 +212,8 @@ export const SESSIONS: Session[] = [
     minutes: 30,
     price: 35,
     summary: 'Focused Q&A, practical recommendations, and next steps.',
-    calEventSlug: '',
+    includes: ['Focused Q&A on your situation', 'Practical recommendations', 'Clear next steps'],
+    calEventSlug: 'clarity-session',
   },
   {
     id: 'strategy',
@@ -218,7 +221,8 @@ export const SESSIONS: Session[] = [
     minutes: 60,
     price: 65,
     summary: 'Degree options, priorities, workload, trade-offs and a personalized action plan. Parents can join.',
-    calEventSlug: '',
+    includes: ['Degree options and trade-offs', 'A personalized action plan', 'Parents welcome to join'],
+    calEventSlug: 'strategy-session',
   },
 ]
 
@@ -247,7 +251,6 @@ export const FAQ: { q: string; a: string }[] = [
 export const GALLERY: { image: string; caption: string; alt: string }[] = [
   { image: '/pictures/coaching/steinway.jpg', caption: 'Pablo Coral @ Steinway Hall, Miami', alt: 'Pablo playing a Steinway grand piano' },
   { image: '/pictures/coaching/piper.jpg', caption: 'Engineering intern, Piper Aircraft', alt: 'Piper aircraft on the flight line' },
-  { image: '/pictures/coaching/flight-sim.jpg', caption: 'VR flight simulator model, Piper Aircraft', alt: 'Cockpit view from a flight simulator model' },
   { image: '/pictures/coaching/uf-lab.jpg', caption: 'TA, Design & Manufacturing Lab, UF', alt: 'Students in the UF Design and Manufacturing Lab' },
   { image: '/pictures/coaching/truss.jpg', caption: 'Automated truss analysis in Abaqus', alt: 'Abaqus stress plot of a truss' },
   { image: '/pictures/coaching/heat-equalizer.jpg', caption: 'Heat-transfer device, SolidWorks', alt: 'CAD render of a finned heat-transfer disk' },

@@ -68,9 +68,9 @@ export function CoachingPage() {
             <button type="button" className="btn btn-lg btn-gold coach-cta" onClick={start}>
               Take the free assessment
             </button>
-            <p className="coach-fine">Completely free, no sign-up needed!</p>
-            <p className="coach-fine coach-jump">
-              Want a 1:1 session? <a href="#sessions">See sessions</a>. Have a question? <a href="#faq">Check the FAQ</a>.
+            <p className="coach-fine coach-center">Completely free, no sign-up needed!</p>
+            <p className="coach-fine coach-center coach-jump">
+              Have a career question? <a href="#faq">Check the FAQs</a>.
             </p>
           </div>
         )}

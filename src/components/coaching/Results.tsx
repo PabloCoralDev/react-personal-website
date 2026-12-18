@@ -85,7 +85,7 @@ export function Results({ answers, onRetake }: ResultsProps) {
       <ResultList title="Act on" items={results.actOn} tone="watch" />
       <ResultList title="Your best next steps" items={results.nextSteps} tone="next" ordered />
 
-      <p className="coach-fine">
+      <p className="coach-fine coach-center">
         Experience-based guidance, not official academic or financial advice. The score reflects your answers, not your
         ability.{' '}
         <button type="button" className="coach-textbtn" onClick={onRetake}>

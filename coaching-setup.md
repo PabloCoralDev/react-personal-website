@@ -1,8 +1,8 @@
 # /coaching setup: Cal.com paid sessions
 
-The page is live without booking: until the config below is filled in, the session cards show
-"Booking opens soon" with an email button. Once both events exist, the cards get gold
-"Book" buttons that open the Cal.com calendar inline, and people pay when they book.
+**Status: connected** to `cal.com/thepablo.coral` (`clarity-session`, `strategy-session`). Tapping **Book** on /coaching
+opens Cal.com's booking pop-up (full screen on phones), and people pay when they book. If the config in
+`src/data/coaching.ts` is ever emptied, the page shows "Online booking opens soon" instead.
 
 Cal.com now calls event types **Links** in some places. Menu names below match Cal.com's help pages
 as of Dec 2026; if a label differs slightly, look for the closest match.
