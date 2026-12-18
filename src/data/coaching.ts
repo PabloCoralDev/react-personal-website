@@ -1,113 +1,189 @@
 // Content for /coaching: the double-major quiz, session offers, FAQ and booking config.
+// The quiz is written for music double majors (the Instagram audience): every answer is a tap, no free text.
 
-export type Stage = 'highschool' | 'college' | 'parent'
-export type Reason = 'passion' | 'career' | 'exploration' | 'other'
-export type Researched = 'yes' | 'somewhat' | 'no'
-export type Workload = 'comfortable' | 'challenging' | 'overwhelming'
-export type YesNoUnsure = 'yes' | 'no' | 'unsure'
-export type Concern = 'cost' | 'time' | 'career' | 'school' | 'scheduling' | 'other'
+export type Stage = 'hs-early' | 'hs-senior' | 'college' | 'parent'
+export type StudentStage = 'hs-early' | 'hs-senior' | 'college'
+export type MusicPath = 'performance' | 'composition' | 'education' | 'tech' | 'unsure'
+export type OtherField = 'engineering' | 'cs' | 'premed' | 'science' | 'business' | 'humanities' | 'other'
+export type MusicRole = 'career' | 'equal' | 'passion' | 'unsure'
+export type Admission = 'not-started' | 'repertoire' | 'scheduled' | 'admitted'
+export type StartingPoint = 'in-music' | 'in-other' | 'in-both' | 'in-neither'
+export type Practice = 'under1' | '1to2' | '2to3' | '3plus'
+export type FifthYear = 'yes' | 'maybe' | 'no'
+export type Concern = 'admission' | 'schedule' | 'cost' | 'burnout' | 'career' | 'school'
 
 export interface Answers {
   stage?: Stage
-  subjectA: string
-  subjectB: string
-  reason?: Reason
-  researched?: Researched
-  workload?: Workload
-  finances?: YesNoUnsure
-  graduateLater?: YesNoUnsure
+  studentStage?: StudentStage
+  musicPath?: MusicPath
+  otherField?: OtherField
+  musicRole?: MusicRole
+  admission?: Admission
+  startingPoint?: StartingPoint
+  practice?: Practice
+  fifthYear?: FifthYear
   concern?: Concern
 }
 
-export type ChoiceKey = Exclude<keyof Answers, 'subjectA' | 'subjectB'>
+export type AnswerKey = keyof Answers
 
-export const EMPTY_ANSWERS: Answers = { subjectA: '', subjectB: '' }
+export const EMPTY_ANSWERS: Answers = {}
 
-export type Question =
-  | { kind: 'choice'; key: ChoiceKey; title: string; hint?: string; options: { value: string; label: string }[] }
-  | { kind: 'subjects'; title: string; hint?: string }
+/** Where the student actually is, whether a student or a parent is taking the quiz. */
+export const studentStageOf = (a: Answers): StudentStage | undefined =>
+  a.stage === 'parent' ? a.studentStage : a.stage
+
+const inHighSchool = (a: Answers) => {
+  const s = studentStageOf(a)
+  return s === 'hs-early' || s === 'hs-senior'
+}
+
+export interface Question {
+  key: AnswerKey
+  title: string
+  /** Parent-facing wording, when it differs. */
+  parentTitle?: string
+  hint?: string
+  options: { value: string; label: string }[]
+  showIf?: (a: Answers) => boolean
+}
 
 export const QUESTIONS: Question[] = [
   {
-    kind: 'choice',
     key: 'stage',
-    title: 'Where are you in your academic journey?',
+    title: 'Where are you right now?',
     options: [
-      { value: 'highschool', label: 'High school' },
-      { value: 'college', label: 'College' },
-      { value: 'parent', label: 'Parent or guardian' },
+      { value: 'hs-early', label: 'High school, junior or younger' },
+      { value: 'hs-senior', label: 'High school senior' },
+      { value: 'college', label: 'In college' },
+      { value: 'parent', label: 'I’m a parent or guardian' },
     ],
   },
   {
-    kind: 'subjects',
-    title: 'What two subjects are you considering?',
-    hint: 'Optional. This stays on your device.',
-  },
-  {
-    kind: 'choice',
-    key: 'reason',
-    title: 'Why do you want to pursue both?',
+    key: 'studentStage',
+    title: 'Where is your student right now?',
+    showIf: (a) => a.stage === 'parent',
     options: [
-      { value: 'passion', label: 'Passion' },
-      { value: 'career', label: 'Career' },
-      { value: 'exploration', label: 'Exploration' },
-      { value: 'other', label: 'Other' },
+      { value: 'hs-early', label: 'High school, junior or younger' },
+      { value: 'hs-senior', label: 'High school senior' },
+      { value: 'college', label: 'In college' },
     ],
   },
   {
-    kind: 'choice',
-    key: 'researched',
-    title: 'Have you researched degree requirements?',
+    key: 'musicPath',
+    title: 'Which music degree are you looking at?',
+    parentTitle: 'Which music degree is your student looking at?',
+    options: [
+      { value: 'performance', label: 'Performance (instrument or voice)' },
+      { value: 'composition', label: 'Composition' },
+      { value: 'education', label: 'Music education' },
+      { value: 'tech', label: 'Music technology or production' },
+      { value: 'unsure', label: 'Not sure yet' },
+    ],
+  },
+  {
+    key: 'otherField',
+    title: 'And the other major?',
+    options: [
+      { value: 'engineering', label: 'Engineering' },
+      { value: 'cs', label: 'Computer science' },
+      { value: 'premed', label: 'Pre-med or biology' },
+      { value: 'science', label: 'Math, physics or chemistry' },
+      { value: 'business', label: 'Business or economics' },
+      { value: 'humanities', label: 'Humanities or social sciences' },
+      { value: 'other', label: 'Something else' },
+    ],
+  },
+  {
+    key: 'musicRole',
+    title: 'What do you want music to be for you?',
+    parentTitle: 'What does your student want music to be for them?',
+    options: [
+      { value: 'career', label: 'My main career' },
+      { value: 'equal', label: 'Equal to my other field' },
+      { value: 'passion', label: 'A serious part of my life, not my job' },
+      { value: 'unsure', label: 'Honestly not sure yet' },
+    ],
+  },
+  {
+    key: 'admission',
+    title: 'Where are you with music auditions?',
+    parentTitle: 'Where is your student with music auditions?',
+    showIf: inHighSchool,
+    options: [
+      { value: 'not-started', label: 'Haven’t started' },
+      { value: 'repertoire', label: 'Picking or learning repertoire' },
+      { value: 'scheduled', label: 'Prescreens or auditions scheduled' },
+      { value: 'admitted', label: 'Already admitted to a music program' },
+    ],
+  },
+  {
+    key: 'startingPoint',
+    title: 'Which side are you starting from?',
+    parentTitle: 'Which side is your student starting from?',
+    showIf: (a) => studentStageOf(a) === 'college',
+    options: [
+      { value: 'in-music', label: 'In music, want to add the other major' },
+      { value: 'in-other', label: 'In the other major, want to add music' },
+      { value: 'in-both', label: 'Already in both' },
+      { value: 'in-neither', label: 'Not officially in either yet' },
+    ],
+  },
+  {
+    key: 'practice',
+    title: 'On a typical day, how long do you practice?',
+    parentTitle: 'On a typical day, how long does your student practice?',
+    options: [
+      { value: 'under1', label: 'Under an hour' },
+      { value: '1to2', label: '1–2 hours' },
+      { value: '2to3', label: '2–3 hours' },
+      { value: '3plus', label: '3+ hours' },
+    ],
+  },
+  {
+    key: 'fifthYear',
+    title: 'Could a fifth year work, financially and personally?',
     options: [
       { value: 'yes', label: 'Yes' },
-      { value: 'somewhat', label: 'Somewhat' },
-      { value: 'no', label: 'No' },
+      { value: 'maybe', label: 'Maybe, if it’s worth it' },
+      { value: 'no', label: 'No, it has to be four years' },
     ],
   },
   {
-    kind: 'choice',
-    key: 'workload',
-    title: 'How manageable is your current workload?',
-    options: [
-      { value: 'comfortable', label: 'Comfortable' },
-      { value: 'challenging', label: 'Challenging' },
-      { value: 'overwhelming', label: 'Overwhelming' },
-    ],
-  },
-  {
-    kind: 'choice',
-    key: 'finances',
-    title: 'Are additional semesters financially feasible?',
-    options: [
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No' },
-      { value: 'unsure', label: 'Unsure' },
-    ],
-  },
-  {
-    kind: 'choice',
-    key: 'graduateLater',
-    title: 'Would you be willing to graduate later?',
-    options: [
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No' },
-      { value: 'unsure', label: 'Unsure' },
-    ],
-  },
-  {
-    kind: 'choice',
     key: 'concern',
-    title: 'What is your biggest concern?',
+    title: 'What worries you most?',
     options: [
+      { value: 'admission', label: 'Getting into both programs' },
+      { value: 'schedule', label: 'Fitting it all into a schedule' },
       { value: 'cost', label: 'Cost' },
-      { value: 'time', label: 'Time' },
-      { value: 'career', label: 'Career' },
-      { value: 'school', label: 'Finding a school' },
-      { value: 'scheduling', label: 'Scheduling' },
-      { value: 'other', label: 'Other' },
+      { value: 'burnout', label: 'Burning out' },
+      { value: 'career', label: 'Career after graduation' },
+      { value: 'school', label: 'Picking the right school' },
     ],
   },
 ]
+
+/** The questions that apply to these answers, in order. */
+export const questionsFor = (a: Answers) => QUESTIONS.filter((q) => !q.showIf || q.showIf(a))
+
+/** Short labels for the results headline. */
+export const MUSIC_LABEL: Record<MusicPath, string> = {
+  performance: 'Music Performance',
+  composition: 'Composition',
+  education: 'Music Education',
+  tech: 'Music Tech',
+  unsure: 'Music',
+}
+
+export const OTHER_LABEL: Record<OtherField, string> = {
+  engineering: 'Engineering',
+  cs: 'Computer Science',
+  premed: 'Pre-med',
+  science: 'Math & Science',
+  business: 'Business',
+  humanities: 'Humanities',
+  other: 'a second major',
+}
 
 /* ---------- Sessions & booking ---------- */
 
@@ -167,4 +243,15 @@ export const FAQ: { q: string; a: string }[] = [
     q: 'Are you an academic advisor?',
     a: 'No. This is independent, experience-based mentorship. Verify school-specific requirements and financial aid with official university staff.',
   },
+]
+
+/** Intro carousel: one music shot, then professional engineering work. Images are 900px copies in /pictures/coaching. */
+export const GALLERY: { image: string; caption: string; alt: string }[] = [
+  { image: '/pictures/coaching/steinway.jpg', caption: 'Pablo Coral @ Steinway Hall, Miami', alt: 'Pablo playing a Steinway grand piano' },
+  { image: '/pictures/coaching/piper.jpg', caption: 'Engineering intern, Piper Aircraft', alt: 'Piper aircraft on the flight line' },
+  { image: '/pictures/coaching/flight-sim.jpg', caption: 'VR flight simulator model, Piper Aircraft', alt: 'Cockpit view from a flight simulator model' },
+  { image: '/pictures/coaching/uf-lab.jpg', caption: 'TA, Design & Manufacturing Lab, UF', alt: 'Students in the UF Design and Manufacturing Lab' },
+  { image: '/pictures/coaching/truss.jpg', caption: 'Automated truss analysis in Abaqus', alt: 'Abaqus stress plot of a truss' },
+  { image: '/pictures/coaching/heat-equalizer.jpg', caption: 'Heat-transfer device, SolidWorks', alt: 'CAD render of a finned heat-transfer disk' },
+  { image: '/pictures/coaching/pen.jpg', caption: 'Hand-machined pen on a manual lathe', alt: 'Machined steel pen parts on a drawing' },
 ]

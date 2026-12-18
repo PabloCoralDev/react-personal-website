@@ -50,8 +50,9 @@ Open the **Booking form** tab and click **Add a question** for each of these. Na
 
 | Question label | Input type | Required |
 |---|---|---|
-| Where are you in your academic journey? | Select / radio: High school, College, Parent or guardian | Yes |
-| Which two majors or programs are you considering? | Short text | No |
+| Where are you (or your student) right now? | Select / radio: High school junior or younger, High school senior, In college | Yes |
+| Who's booking? | Select / radio: Student, Parent or guardian | Yes |
+| Which music degree and which other major? | Short text | No |
 | What would you most like to cover in our session? | Long text | Yes |
 | I'm 18 or older, or I'm a parent or guardian booking for a student under 18. | Checkbox | Yes |
 
